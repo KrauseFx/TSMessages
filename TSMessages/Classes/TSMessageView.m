@@ -502,14 +502,22 @@ canBeDismissedByUser:(BOOL)dismissingEnabled
     if (self.messagePosition == TSMessageNotificationPositionTop)
     {
         // Correct the border position
+        if (@available(iOS 26.0, *)) {
+            // Adjust height for shifting the view up
+            currentHeight += 10.0;
+        }
         CGRect borderFrame = self.borderView.frame;
         borderFrame.origin.y = currentHeight;
         self.borderView.frame = borderFrame;
     }
 
     currentHeight += self.borderView.frame.size.height;
-
-    self.frame = CGRectMake(0.0, self.frame.origin.y, self.frame.size.width, currentHeight);
+    if (@available(iOS 26.0, *)) {
+        // Move view up to hide the gap for the menu bar
+        self.frame = CGRectMake(0.0, self.frame.origin.y - 10.0, self.frame.size.width, currentHeight);
+    } else {
+        self.frame = CGRectMake(0.0, self.frame.origin.y, self.frame.size.width, currentHeight);
+    }
 
 
     if (self.button)
