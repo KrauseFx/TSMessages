@@ -284,7 +284,8 @@ canBeDismissedByUser:(BOOL)dismissingEnabled
         }
 
         UIColor *fontColor = [UIColor colorWithHexString:[current valueForKey:@"textColor"]];
-
+        
+        self.backgroundColor = [UIColor colorWithHexString:current[@"backgroundColor"]];
 
         self.textSpaceLeft = 2 * padding;
         if (image) self.textSpaceLeft += image.size.width + 2 * padding;
